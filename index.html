@@ -22,6 +22,45 @@
   </header>
 
   <main class="main">
+
+    <section class="upload" id="uploadSection">
+      <div class="upload__zone" id="uploadZone">
+        <svg class="upload__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+          <line x1="12" y1="18" x2="12" y2="12"/>
+          <polyline points="9 15 12 12 15 15"/>
+        </svg>
+        <p class="upload__text">Prevucite CSV fajl ovde ili</p>
+        <button class="upload__button" type="button" id="uploadBtn">Izaberite fajl</button>
+        <input type="file" id="csvFileInput" accept=".csv" hidden>
+        <p class="upload__hint">Podržan format: .csv (izvezeno iz Excela)</p>
+      </div>
+    </section>
+
+    <section class="import-table" id="importSection" style="display: none;">
+      <div class="import-table__header">
+        <h2 class="import-table__title">Uvezene pošiljke (<span id="importCount">0</span>)</h2>
+        <button class="import-table__clear" type="button" id="clearImportBtn">Obriši sve</button>
+      </div>
+      <div class="import-table__wrapper">
+        <table class="import-table__table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Naziv</th>
+              <th>Adresa</th>
+              <th>Grad</th>
+              <th>Telefon</th>
+              <th>Otkup</th>
+              <th>Akcija</th>
+            </tr>
+          </thead>
+          <tbody id="importTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
     <form class="form" id="shipmentForm" novalidate>
 
       <section class="form__section">
@@ -50,6 +89,12 @@
             <input class="form__input" type="text" id="houseNumber" name="houseNumber" placeholder="Br." required>
             <span class="form__error" id="houseNumberError"></span>
           </div>
+        </div>
+
+        <div class="form__group">
+          <label class="form__label" for="city">Grad <span class="form__required">*</span></label>
+          <input class="form__input" type="text" id="city" name="city" placeholder="Unesite grad" required>
+          <span class="form__error" id="cityError"></span>
         </div>
 
         <div class="form__group">
@@ -94,6 +139,17 @@
             </select>
           </div>
           <span class="form__error" id="goodsTypeError"></span>
+        </div>
+
+        <div class="form__row">
+          <div class="form__group form__group--half">
+            <label class="form__label" for="packageCount">Broj paketa</label>
+            <input class="form__input" type="number" id="packageCount" name="packageCount" min="1" value="1" placeholder="1">
+          </div>
+          <div class="form__group form__group--half">
+            <label class="form__label" for="weight">Masa (Kg)</label>
+            <input class="form__input" type="number" id="weight" name="weight" min="0" step="0.01" placeholder="0.00">
+          </div>
         </div>
 
         <div class="form__group">

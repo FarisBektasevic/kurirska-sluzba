@@ -126,6 +126,10 @@ body {
   flex: 1;
 }
 
+.form__group--half {
+  flex: 1;
+}
+
 .form__label {
   display: block;
   font-size: 0.875rem;
@@ -333,6 +337,167 @@ body {
 }
 
 .success__button:hover {
+  background: var(--color-primary);
+  color: var(--color-white);
+}
+
+/* ===== Upload zone ===== */
+.upload {
+  background: var(--color-white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-bottom: 1.5rem;
+}
+
+.upload__zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem 1.75rem;
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius);
+  margin: 1rem;
+  text-align: center;
+  transition: border-color var(--transition), background var(--transition);
+  cursor: pointer;
+}
+
+.upload__zone--dragover {
+  border-color: var(--color-primary);
+  background: var(--color-primary-light);
+}
+
+.upload__icon {
+  width: 48px;
+  height: 48px;
+  color: var(--color-primary);
+  margin-bottom: 0.75rem;
+}
+
+.upload__text {
+  font-size: 1rem;
+  color: var(--color-text);
+  margin-bottom: 0.75rem;
+}
+
+.upload__button {
+  padding: 0.6rem 1.5rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: var(--color-white);
+  background: var(--color-primary);
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background var(--transition);
+}
+
+.upload__button:hover {
+  background: var(--color-primary-dark);
+}
+
+.upload__hint {
+  font-size: 0.8rem;
+  color: var(--color-text-light);
+  margin-top: 0.75rem;
+}
+
+/* ===== Import table ===== */
+.import-table {
+  background: var(--color-white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+}
+
+.import-table__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.75rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.import-table__title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.import-table__clear {
+  padding: 0.4rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: var(--color-error);
+  background: var(--color-error-bg);
+  border: 1.5px solid var(--color-error);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition);
+}
+
+.import-table__clear:hover {
+  background: var(--color-error);
+  color: var(--color-white);
+}
+
+.import-table__wrapper {
+  overflow-x: auto;
+}
+
+.import-table__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.import-table__table th,
+.import-table__table td {
+  padding: 0.65rem 0.85rem;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.import-table__table th {
+  background: var(--color-bg);
+  font-weight: 600;
+  color: var(--color-text-light);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  border-bottom: 2px solid var(--color-border);
+}
+
+.import-table__table tr:not(:last-child) td {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.import-table__table tr:hover td {
+  background: var(--color-primary-light);
+}
+
+.import-table__table tr.import-table__row--filled td {
+  opacity: 0.5;
+}
+
+.import-table__fill-btn {
+  padding: 0.35rem 0.85rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: var(--color-primary);
+  background: var(--color-primary-light);
+  border: 1.5px solid var(--color-primary);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition);
+}
+
+.import-table__fill-btn:hover {
   background: var(--color-primary);
   color: var(--color-white);
 }
