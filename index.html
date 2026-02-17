@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kurirska Služba - Prijava Pošiljke</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header__container">
+      <div class="header__logo">
+        <svg class="header__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="1" y="6" width="22" height="14" rx="2"/>
+          <path d="M1 10h22"/>
+          <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+        </svg>
+        <h1 class="header__title">Kurirska Služba</h1>
+      </div>
+      <p class="header__subtitle">Prijava pošiljke</p>
+    </div>
+  </header>
+
+  <main class="main">
+    <form class="form" id="shipmentForm" novalidate>
+
+      <section class="form__section">
+        <h2 class="form__section-title">Podaci o pošiljaocu</h2>
+
+        <div class="form__group">
+          <label class="form__label" for="fullName">Ime i prezime <span class="form__required">*</span></label>
+          <input class="form__input" type="text" id="fullName" name="fullName" placeholder="Unesite ime i prezime" required>
+          <span class="form__error" id="fullNameError"></span>
+        </div>
+
+        <div class="form__group">
+          <label class="form__label" for="clientId">ID klijenta <span class="form__required">*</span></label>
+          <input class="form__input" type="text" id="clientId" name="clientId" placeholder="Unesite ID klijenta" required>
+          <span class="form__error" id="clientIdError"></span>
+        </div>
+
+        <div class="form__row">
+          <div class="form__group form__group--wide">
+            <label class="form__label" for="address">Adresa <span class="form__required">*</span></label>
+            <input class="form__input" type="text" id="address" name="address" placeholder="Unesite adresu" required>
+            <span class="form__error" id="addressError"></span>
+          </div>
+          <div class="form__group form__group--narrow">
+            <label class="form__label" for="houseNumber">Broj <span class="form__required">*</span></label>
+            <input class="form__input" type="text" id="houseNumber" name="houseNumber" placeholder="Br." required>
+            <span class="form__error" id="houseNumberError"></span>
+          </div>
+        </div>
+
+        <div class="form__group">
+          <label class="form__label" for="phone">Broj telefona <span class="form__required">*</span></label>
+          <input class="form__input" type="tel" id="phone" name="phone" placeholder="Unesite broj telefona" required>
+          <span class="form__error" id="phoneError"></span>
+        </div>
+      </section>
+
+      <section class="form__section">
+        <h2 class="form__section-title">Detalji pošiljke</h2>
+
+        <div class="form__group">
+          <label class="form__label">Poštarina <span class="form__required">*</span></label>
+          <div class="form__radio-group">
+            <label class="form__radio">
+              <input type="radio" name="postage" value="posiljalac" required>
+              <span class="form__radio-custom"></span>
+              <span class="form__radio-label">Plaća pošiljalac</span>
+            </label>
+            <label class="form__radio">
+              <input type="radio" name="postage" value="primalac">
+              <span class="form__radio-custom"></span>
+              <span class="form__radio-label">Plaća primalac</span>
+            </label>
+          </div>
+          <span class="form__error" id="postageError"></span>
+        </div>
+
+        <div class="form__group">
+          <label class="form__label" for="goodsType">Vrsta robe <span class="form__required">*</span></label>
+          <div class="form__select-wrapper">
+            <select class="form__select" id="goodsType" name="goodsType" required>
+              <option value="" disabled selected>Izaberite vrstu robe</option>
+              <option value="dokument">Dokument</option>
+              <option value="paket">Paket</option>
+              <option value="lomljivo">Lomljivo</option>
+              <option value="hrana">Hrana</option>
+              <option value="elektronika">Elektronika</option>
+              <option value="odeca">Odeća</option>
+              <option value="ostalo">Ostalo</option>
+            </select>
+          </div>
+          <span class="form__error" id="goodsTypeError"></span>
+        </div>
+
+        <div class="form__group">
+          <label class="form__label" for="reference">Referenca</label>
+          <input class="form__input" type="text" id="reference" name="reference" placeholder="Unesite referencu (opciono)">
+        </div>
+
+        <div class="form__group">
+          <label class="form__label" for="note">Napomena</label>
+          <textarea class="form__textarea" id="note" name="note" rows="3" placeholder="Unesite napomenu (opciono)"></textarea>
+        </div>
+
+        <div class="form__group">
+          <label class="form__label" for="cod">Otkupnina (RSD)</label>
+          <input class="form__input" type="number" id="cod" name="cod" min="0" step="0.01" placeholder="0.00">
+        </div>
+      </section>
+
+      <div class="form__actions">
+        <button class="form__submit" type="submit">Kompletiranje pošiljke</button>
+      </div>
+    </form>
+
+    <div class="success" id="successMessage">
+      <div class="success__content">
+        <svg class="success__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M8 12l3 3 5-5"/>
+        </svg>
+        <h2 class="success__title">Pošiljka uspešno prijavljena!</h2>
+        <p class="success__text">Vaša pošiljka je registrovana u sistemu.</p>
+        <button class="success__button" id="newShipmentBtn">Nova pošiljka</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 Kurirska Služba. Sva prava zadržana.</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
